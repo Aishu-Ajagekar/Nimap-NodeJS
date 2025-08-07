@@ -1,0 +1,17 @@
+<h2>Add Product</h2>
+<form method="POST" action="/products">
+  <div class="mb-3">
+    <label>Product Name</label>
+    <input type="text" name="ProductName" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Category</label>
+    <select name="CategoryId" class="form-control" required>
+      <% categories.forEach(cat => { %>
+        <option value="<%= cat.CategoryId %>"><%= cat.CategoryName %></option>
+      <% }) %>
+    </select>
+  </div>
+  <button class="btn btn-success">Save</button>
+  <a href="/products" class="btn btn-secondary">Cancel</a>
+</form>

@@ -1,0 +1,39 @@
+<h2>Products</h2>
+<a href="/products/create" class="btn btn-primary mb-2">Add Product</a>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>Product ID</th>
+      <th>Product Name</th>
+      <th>Category ID</th>
+      <th>Category Name</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% products.forEach(prod => { %>
+      <tr>
+        <td><%= prod.ProductId %></td>
+        <td><%= prod.ProductName %></td>
+        <td><%= prod.CategoryId %></td>
+        <td><%= prod.CategoryName %></td>
+        <td>
+          <a href="/products/<%= prod.ProductId %>/edit" class="btn btn-sm btn-warning">Edit</a>
+          <form action="/products/<%= prod.ProductId %>/delete" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<nav>
+  <ul class="pagination">
+    <% for(let i = 1; i <= totalPages; i++) { %>
+      <li class="page-item <%= (i === page) ? 'active' : '' %>">
+        <a class="page-link" href="?page=<%= i %>&limit=<%= limit %>"><%= i %></a>
+      </li>
+    <% } %>
+  </ul>
+</nav>

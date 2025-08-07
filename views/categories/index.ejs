@@ -1,0 +1,25 @@
+<h2>Categories</h2>
+<a href="/categories/create" class="btn btn-primary mb-2">Add Category</a>
+<table class="table table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Category Name</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% categories.forEach(cat => { %>
+      <tr>
+        <td><%= cat.CategoryId %></td>
+        <td><%= cat.CategoryName %></td>
+        <td>
+          <a href="/categories/<%= cat.CategoryId %>/edit" class="btn btn-sm btn-warning">Edit</a>
+          <form action="/categories/<%= cat.CategoryId %>/delete" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
